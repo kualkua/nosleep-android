@@ -9,7 +9,3 @@ Android-приложение: фронтальная камера следит �
 ## Запуск
 Открыть папку в Android Studio (JDK 21), Gradle Sync, Run.
 
-## Перед публикацией в Google Play
-- Заменить applicationId `com.example.nosleep` на свой (app/build.gradle.kts)
-- Проверить доступность названия NoSleep в Play Console
-- Подключить настоящий Google Play Billing (Paywall.kt, Store.updatePro)

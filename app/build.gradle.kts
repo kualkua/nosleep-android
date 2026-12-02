@@ -9,7 +9,6 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        // TODO: замените com.example.nosleep на свой идентификатор перед публикацией в Google Play.
         applicationId = "com.kolokot.nosleep"
         minSdk = 26
         targetSdk = 36
