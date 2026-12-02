@@ -15,8 +15,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 
 /**
- * Превью фронтальной камеры. Одновременно подключает к камере анализ кадров движка.
- * При повороте экрана камера подключается заново, чтобы кадры приходили в правильной ориентации.
+ * Front camera preview. Also binds the engine's frame analysis to the camera.
+ * The camera is rebound on rotation so frames arrive in the correct orientation.
  */
 @Composable
 fun CameraPreview(engine: DrowsinessEngine, modifier: Modifier = Modifier) {
@@ -41,7 +41,7 @@ fun CameraPreview(engine: DrowsinessEngine, modifier: Modifier = Modifier) {
                 provider.unbindAll()
                 provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis)
             } catch (e: Exception) {
-                // Камера недоступна: экран покажет, что лицо не найдено.
+                // Camera unavailable: the screen will show that no face is found.
             }
         }, ContextCompat.getMainExecutor(context))
         onDispose {

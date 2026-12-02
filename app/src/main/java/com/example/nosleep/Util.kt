@@ -3,7 +3,7 @@ package com.example.nosleep
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
-/** Длительность текстом: "1 ч 25 мин" или "7 мин" (на языке пользователя). */
+/** Duration as text: "1 h 25 min" or "7 min" (in the user's language). */
 @Composable
 fun durationText(ms: Long): String {
     val totalMin = (ms / 60_000).toInt()

@@ -7,7 +7,7 @@ import androidx.compose.runtime.setValue
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Одна поездка: когда началась, сколько длилась и когда срабатывал сигнал. */
+/** A single trip: when it started, how long it lasted and when alarms fired. */
 data class Trip(
     val startMs: Long,
     val durationMs: Long,
@@ -38,8 +38,8 @@ data class Trip(
 }
 
 /**
- * Настройки и история поездок. Всё хранится только на телефоне (SharedPreferences).
- * Значения вынесены в Compose-состояние, чтобы экраны обновлялись сами.
+ * Settings and trip history. Everything is stored only on the phone (SharedPreferences).
+ * Values are exposed as Compose state so screens update automatically.
  */
 class Store(context: Context) {
     private val p = context.getSharedPreferences("nosleep", Context.MODE_PRIVATE)
@@ -48,7 +48,7 @@ class Store(context: Context) {
         private set
     fun updateOnboardingDone(v: Boolean) { onboardingDone = v; p.edit().putBoolean("onboarding", v).apply() }
 
-    /** Pro-режим. Сейчас покупка имитируется; здесь потом подключается Google Play Billing. */
+    /** Pro mode. Set by BillingManager after a verified Google Play purchase (or simulated in debug builds). */
     var pro by mutableStateOf(p.getBoolean("pro", false))
         private set
     fun updatePro(v: Boolean) { pro = v; p.edit().putBoolean("pro", v).apply() }
@@ -57,12 +57,12 @@ class Store(context: Context) {
         private set
     fun updateCalibrated(v: Boolean) { calibrated = v; p.edit().putBoolean("calibrated", v).apply() }
 
-    /** Порог закрытия глаза, 0.2..0.9 */
+    /** Eye closure threshold, 0.2..0.9 */
     var threshold by mutableStateOf(p.getFloat("threshold", 0.5f))
         private set
     fun updateThreshold(v: Float) { threshold = v; p.edit().putFloat("threshold", v).apply() }
 
-    /** Сколько миллисекунд глаза должны быть закрыты до сигнала. */
+    /** How many milliseconds the eyes must stay closed before the alarm. */
     var holdMs by mutableStateOf(p.getLong("hold", 1200L))
         private set
     fun updateHoldMs(v: Long) { holdMs = v; p.edit().putLong("hold", v).apply() }
@@ -71,12 +71,12 @@ class Store(context: Context) {
         private set
     fun updateVolume(v: Int) { volume = v; p.edit().putInt("volume", v).apply() }
 
-    /** 0 = будильник, 1 = рингтон, 2 = уведомление */
+    /** 0 = alarm, 1 = ringtone, 2 = notification */
     var soundType by mutableStateOf(p.getInt("sound", 0))
         private set
     fun updateSoundType(v: Int) { soundType = v; p.edit().putInt("sound", v).apply() }
 
-    /** 0 = авто, 1 = вертикально, 2 = горизонтально */
+    /** 0 = auto, 1 = portrait, 2 = landscape */
     var orientationMode by mutableStateOf(p.getInt("orientation", 0))
         private set
     fun updateOrientationMode(v: Int) { orientationMode = v; p.edit().putInt("orientation", v).apply() }
@@ -93,7 +93,7 @@ class Store(context: Context) {
         private set
     fun updateHistoryEnabled(v: Boolean) { historyEnabled = v; p.edit().putBoolean("history", v).apply() }
 
-    /** Язык интерфейса: "" = как в системе, иначе en/ru/uk/es. */
+    /** UI language: "" = follow the system, otherwise en/ru/uk/es. */
     var language by mutableStateOf(p.getString("lang", "") ?: "")
         private set
     fun updateLanguage(v: String) { language = v; p.edit().putString("lang", v).apply() }
@@ -113,7 +113,7 @@ class Store(context: Context) {
         }
     }
 
-    /** Последняя поездка запоминается всегда, в историю попадает только в Pro. */
+    /** The last trip is always remembered; it goes into history only with Pro. */
     fun saveTrip(trip: Trip) {
         val edit = p.edit().putString("last", trip.toJson().toString())
         if (pro && historyEnabled) {

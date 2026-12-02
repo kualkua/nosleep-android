@@ -24,16 +24,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-/** Состояние покупки для экрана Pro. */
+/** Purchase state for the Pro screen. */
 data class BillingUi(
     val ready: Boolean = false,
     val price: String? = null,
 )
 
 /**
- * Разовая покупка Pro через Google Play Billing.
- * Товар "pro_unlock" создаётся в Play Console (Монетизация → Товары → Разовые товары).
- * Pro включается локально; при каждом запуске покупка проверяется заново (восстановление).
+ * One-time Pro purchase via Google Play Billing.
+ * The "pro_unlock" product is created in Play Console (Monetize → Products → One-time products).
+ * Pro is enabled locally; the purchase is re-checked on every launch (restore).
  */
 class BillingManager(private val context: Context, private val store: Store) {
 
@@ -47,7 +47,7 @@ class BillingManager(private val context: Context, private val store: Store) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var details: ProductDetails? = null
 
-    /** В сборках из Android Studio (debug) разрешена имитация покупки, чтобы можно было проверять Pro. */
+    /** Debug builds from Android Studio may simulate a purchase so Pro can be tested. */
     val isDebuggable: Boolean =
         (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
@@ -96,7 +96,7 @@ class BillingManager(private val context: Context, private val store: Store) {
         )
     }
 
-    /** Если Pro уже куплен (переустановка, новый телефон), включаем его заново. */
+    /** If Pro is already purchased (reinstall, new phone), enable it again. */
     private suspend fun restore() {
         val result = client.queryPurchasesAsync(
             QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()
@@ -120,7 +120,7 @@ class BillingManager(private val context: Context, private val store: Store) {
         if (!purchase.products.contains(PRODUCT_ID)) return
         if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED) return
         store.updatePro(true)
-        // Покупку нужно подтвердить в течение 3 дней, иначе Google вернёт деньги.
+        // The purchase must be acknowledged within 3 days, otherwise Google refunds it.
         if (!purchase.isAcknowledged) {
             scope.launch {
                 client.acknowledgePurchase(

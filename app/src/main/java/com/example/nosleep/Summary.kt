@@ -67,7 +67,7 @@ private fun SummaryRow(label: String, value: String) {
     }
 }
 
-/** Линия поездки, на которой отмечены моменты сигналов. */
+/** Trip timeline with alert moments marked. */
 @Composable
 private fun Timeline(trip: Trip) {
     val total = trip.durationMs.coerceAtLeast(1L)

@@ -36,7 +36,7 @@ fun SettingsScreen(store: Store, onBack: () -> Unit, onPaywall: () -> Unit, onTr
         H1(stringResource(R.string.settings_title))
         Panel {
             Text(stringResource(R.string.threshold, ((1.1f - store.threshold) * 100).toInt()), color = C.text, fontSize = 15.sp)
-            // Чувствительность = обратная величина порога: выше чувствительность, ниже порог закрытия.
+            // Sensitivity is the inverse of the threshold: higher sensitivity means a lower closure threshold.
             Slider(1.1f - store.threshold, { store.updateThreshold(1.1f - (Math.round(it * 20) / 20f)) }, valueRange = 0.2f..0.9f, colors = sliderColors)
             Text(stringResource(R.string.sensitivity_hint), color = C.muted, fontSize = 12.sp, lineHeight = 16.sp)
             Text(stringResource(R.string.alarm_delay, store.holdMs / 1000f), color = C.text, fontSize = 15.sp)
@@ -97,7 +97,7 @@ private fun ChipItem(label: String, selected: Boolean, onClick: () -> Unit) {
     )
 }
 
-/** Переключатель Pro-функции: без Pro нажатие ведёт на экран покупки. */
+/** Pro feature switch: without Pro, tapping opens the paywall. */
 @Composable
 private fun ProSwitch(label: String, pro: Boolean, checked: Boolean, onPaywall: () -> Unit, onChange: (Boolean) -> Unit) {
     Row(

@@ -31,7 +31,7 @@ fun PaywallScreen(store: Store, billing: BillingManager, onBack: () -> Unit) {
             PrimaryButton(stringResource(R.string.unlock_pro) + " · " + price, {
                 when {
                     ui.ready -> (context as? Activity)?.let { billing.buy(it) }
-                    billing.isDebuggable -> { store.updatePro(true); onBack() } // имитация только в debug-сборке
+                    billing.isDebuggable -> { store.updatePro(true); onBack() } // simulation only in debug builds
                     else -> unavailable = true
                 }
             })

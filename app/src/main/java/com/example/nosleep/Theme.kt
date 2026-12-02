@@ -5,7 +5,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-/** Палитра приложения: тёмная, чтобы ночью не слепила водителя. */
+/** App palette: dark, so it does not dazzle the driver at night. */
 object C {
     val bg = Color(0xFF0B0E13)
     val black = Color(0xFF05070A)

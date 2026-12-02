@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 
-/** Базовый экран: прокручиваемое содержимое и закреплённая внизу область кнопок. */
+/** Base screen: scrollable content and a button area pinned to the bottom. */
 @Composable
 fun Page(
     bg: Color = C.bg,
@@ -116,7 +116,7 @@ fun OutlineButton(text: String, onClick: () -> Unit, color: Color = C.muted) {
     }
 }
 
-/** Карточка с рамкой. */
+/** Bordered card. */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
@@ -145,7 +145,7 @@ fun CheckRow(text: String, color: Color = C.green, icon: ImageVector = Icons.Def
     }
 }
 
-/** Контур лица для наведения камеры. */
+/** Face outline for aiming the camera. */
 @Composable
 fun FaceGuide(modifier: Modifier = Modifier, color: Color = C.green) {
     Canvas(modifier) {
@@ -165,7 +165,7 @@ fun FaceGuide(modifier: Modifier = Modifier, color: Color = C.green) {
     }
 }
 
-/** Иллюстрация глаза на экране приветствия. */
+/** Eye illustration on the welcome screen. */
 @Composable
 fun EyeArt(modifier: Modifier = Modifier) {
     Canvas(modifier) {
@@ -186,7 +186,7 @@ fun EyeArt(modifier: Modifier = Modifier) {
     }
 }
 
-/** Схема: водитель и телефон на уровне глаз. */
+/** Diagram: driver and phone at eye level. */
 @Composable
 fun PlacementArt(modifier: Modifier = Modifier) {
     Canvas(modifier) {

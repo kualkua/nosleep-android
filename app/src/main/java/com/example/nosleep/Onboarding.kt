@@ -95,7 +95,7 @@ fun PermissionsScreen(onGranted: () -> Unit, onDenied: () -> Unit, onBack: () ->
 fun DeniedScreen(onGranted: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    // Когда человек вернулся из настроек Android, проверяем разрешение заново.
+    // When the user returns from Android settings, re-check the permission.
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME && hasCameraPermission(context)) onGranted()

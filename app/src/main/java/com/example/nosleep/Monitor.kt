@@ -56,7 +56,7 @@ fun MonitorScreen(
 
     Box(Modifier.fillMaxSize().background(C.bg)) {
         if (inPip) {
-            // Компактный вид в маленьком окне поверх навигатора.
+            // Compact layout in the small window over the navigator.
             Box(Modifier.fillMaxSize().background(C.black)) {
                 CameraPreview(engine, Modifier.fillMaxSize())
                 Text(
@@ -164,7 +164,7 @@ fun StatTile(modifier: Modifier, value: String, label: String) {
     }
 }
 
-/** Полноэкранный сигнал: янтарный фон, крупный текст и две кнопки. */
+/** Full-screen alarm: amber background, large text and two buttons. */
 @Composable
 fun AlertOverlay(closedMs: Long, compact: Boolean, onDismiss: () -> Unit) {
     val context = LocalContext.current

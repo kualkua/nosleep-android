@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
         runCatching { enterPictureInPictureMode(params) }
     }
 
-    /** Нажали "домой" во время слежения в Pro: уходим в маленькое окно, а не останавливаемся. */
+    /** Home pressed while monitoring with Pro: switch to the small PiP window instead of stopping. */
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         if (engine.state.value.monitoring && store.pro && store.pipEnabled) enterPip()

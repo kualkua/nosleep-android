@@ -23,7 +23,7 @@ import java.util.Date
 @Composable
 fun TripsScreen(store: Store, onBack: () -> Unit) {
     val trips = store.trips()
-    // Шесть интервалов суток по 4 часа: сколько сигналов пришлось на каждый.
+    // Six 4-hour slots of the day: how many alarms fell into each.
     val buckets = IntArray(6)
     val cal = Calendar.getInstance()
     for (t in trips) for (off in t.alarmOffsetsMs) {

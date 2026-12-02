@@ -22,7 +22,7 @@ import java.util.concurrent.Executors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** Всё, что экраны показывают о текущем состоянии слежения. */
+/** Everything the screens show about the current monitoring state. */
 data class EngineState(
     val faceVisible: Boolean = false,
     val closure: Float = 0f,
@@ -41,8 +41,8 @@ data class EngineState(
 )
 
 /**
- * Камера -> MediaPipe Face Landmarker -> оценка закрытия глаз -> сигнал.
- * Всё считается на телефоне. Кадры нигде не сохраняются.
+ * Camera -> MediaPipe Face Landmarker -> eye closure score -> alarm.
+ * Everything is computed on the phone. Frames are never stored.
  */
 class DrowsinessEngine(private val context: Context, private val store: Store) {
 
@@ -54,7 +54,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
     private var landmarker: FaceLandmarker? = null
     private var ringtone: Ringtone? = null
 
-    // Состояние потока анализа.
+    // Analysis stream state.
     private var lastTs = 0L
     private var closedSince = 0L
     private var openSince = 0L
@@ -69,7 +69,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
     private val calibSamples = ArrayList<Float>()
     private var calibUntil = 0L
 
-    // Поездка.
+    // Trip.
     private var monitoring = false
     private var tripStartWall = 0L
     private var tripStartUptime = 0L
@@ -94,7 +94,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
         }
     }
 
-    /** Новый поток кадров для привязки к камере. */
+    /** A new frame stream to bind to the camera. */
     fun createAnalysis(): ImageAnalysis {
         val analysis = ImageAnalysis.Builder()
             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
@@ -110,7 +110,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
         landmarker?.close()
     }
 
-    // ---------- Управление ----------
+    // ---------- Controls ----------
 
     @Synchronized
     fun startTrip() {
@@ -150,7 +150,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
         if (alarmOn) {
             alarmOn = false
             openSince = 0L
-            // Если глаза всё ещё закрыты, отсчёт до следующего сигнала начинается заново.
+            // If the eyes are still closed, the countdown to the next alarm restarts.
             closedSince = if (closedSince != 0L) SystemClock.uptimeMillis() else 0L
         }
         main.post { stopSound() }
@@ -163,7 +163,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
         calibUntil = SystemClock.uptimeMillis() + 5000
     }
 
-    /** Короткий пробный сигнал, чтобы проверить громкость и звук. */
+    /** Short test alarm to check volume and sound. */
     fun testAlarm() {
         main.post {
             playSound()
@@ -171,14 +171,14 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
         }
     }
 
-    // ---------- Анализ кадра ----------
+    // ---------- Frame analysis ----------
 
     private fun analyze(proxy: ImageProxy) {
         try {
             val lm = landmarker ?: return
             val rotation = proxy.imageInfo.rotationDegrees
             val src = proxy.toBitmap()
-            // Поворачиваем кадр "лицом вверх", чтобы модель работала в любой ориентации телефона.
+            // Rotate the frame "face up" so the model works in any phone orientation.
             val bmp = if (rotation != 0) {
                 val m = Matrix().apply { postRotate(rotation.toFloat()) }
                 Bitmap.createBitmap(src, 0, 0, src.width, src.height, m, true)
@@ -189,7 +189,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
             val result = lm.detectForVideo(BitmapImageBuilder(bmp).build(), ts)
             handle(result, SystemClock.uptimeMillis())
         } catch (e: Exception) {
-            // Пропускаем проблемный кадр.
+            // Skip the problematic frame.
         } finally {
             proxy.close()
         }
@@ -272,7 +272,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
                 }
             }
 
-            // Зевота: рот сильно открыт дольше 1,5 с (только Pro).
+            // Yawn: mouth wide open for more than 1.5 s (Pro only).
             if (monitoring && store.pro && store.yawnEnabled) {
                 if (jaw > 0.6f) {
                     if (yawnSince == 0L) yawnSince = now
@@ -286,7 +286,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
                 }
             }
 
-            // Калибровка: порог ставим между вашим "открытым" значением и уверенным закрытием (0,8).
+            // Calibration: set the threshold between your "open" value and a confident closure (0.8).
             val until = calibUntil
             if (until > 0) {
                 if (now < until) {
@@ -331,7 +331,7 @@ class DrowsinessEngine(private val context: Context, private val store: Store) {
         }
     }
 
-    // ---------- Звук ----------
+    // ---------- Sound ----------
 
     private fun playSound() {
         stopSound()

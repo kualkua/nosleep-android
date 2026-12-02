@@ -28,8 +28,8 @@ fun App(store: Store, engine: DrowsinessEngine, billing: BillingManager, inPip: 
             }
         )
     }
-    // Куда возвращаться из Настроек, Покупки и Поездок.
-    // Стек возврата хранится строкой, чтобы переживать пересоздание экрана.
+    // Where to return to from Settings, Paywall and Trips.
+    // The back stack is stored as a string so it survives activity recreation.
     var stackStr by rememberSaveable { mutableStateOf("") }
     val st by engine.state.collectAsState()
 
@@ -48,14 +48,14 @@ fun App(store: Store, engine: DrowsinessEngine, billing: BillingManager, inPip: 
         }
     }
 
-    // Экран не гаснет, пока готовимся или едем.
+    // Keep the screen on while preparing or monitoring.
     val view = LocalView.current
     DisposableEffect(dest) {
         view.keepScreenOn = dest == Dest.Prepare || dest == Dest.Monitor || st.monitoring
         onDispose { view.keepScreenOn = false }
     }
 
-    BackHandler(enabled = dest == Dest.Monitor) { /* случайный "назад" не должен останавливать слежение */ }
+    BackHandler(enabled = dest == Dest.Monitor) { /* an accidental "back" must not stop monitoring */ }
     BackHandler(enabled = dest == Dest.Settings || dest == Dest.Paywall || dest == Dest.Trips) { back() }
 
     when (dest) {
@@ -95,7 +95,7 @@ fun App(store: Store, engine: DrowsinessEngine, billing: BillingManager, inPip: 
         Dest.Paywall -> PaywallScreen(store, billing, onBack = { back() })
     }
 
-    // Камера должна работать и на экранах, открытых поверх слежения (например, Покупка).
+    // The camera must keep running on screens opened over monitoring (e.g. Paywall).
     if (st.monitoring && dest != Dest.Monitor && dest != Dest.Prepare) {
         CameraPreview(engine, Modifier.size(1.dp))
     }
