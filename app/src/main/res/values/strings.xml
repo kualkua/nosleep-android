@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoSleep</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="close">Close</string>
+    <string name="pro_label">Pro</string>
+    <string name="model_error">Model failed to load: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">We\'ll notice when you start falling asleep at the wheel</string>
+    <string name="welcome_body">Your phone\'s camera watches your eyes and sounds a loud alarm if they stay closed too long.</string>
+    <string name="welcome_point1">No account and no ads</string>
+    <string name="welcome_point2">Video is never recorded or sent anywhere</string>
+    <string name="welcome_point3">Core protection is free</string>
+    <string name="step_2_of_3">Step 2 of 3</string>
+    <string name="step_3_of_3">Step 3 of 3</string>
+    <string name="placement_title">Place your phone so the camera sees your eyes</string>
+    <string name="placement_1">Mount the phone at eye level, in landscape or portrait</string>
+    <string name="placement_2">The front camera must look straight at your face</string>
+    <string name="placement_3">Take off sunglasses: the app cannot see your eyes through them</string>
+    <string name="got_it">Got it</string>
+    <string name="perm_title">Camera access is needed</string>
+    <string name="perm_body">Android will ask for permission. Here is why we need it and what we do with it.</string>
+    <string name="perm_camera_title">Camera</string>
+    <string name="perm_required">required</string>
+    <string name="perm_camera_body">To see whether your eyes are closed. The image is processed on your phone and never recorded.</string>
+    <string name="allow">Allow</string>
+    <string name="not_now">Not now</string>
+    <string name="denied_title">Monitoring is impossible without the camera</string>
+    <string name="denied_body">The app detects drowsiness only from your eyes. Video is never saved and never leaves your phone. Turn on camera access in Android settings.</string>
+    <string name="open_settings">Open Android settings</string>
+
+    <!-- Prepare -->
+    <string name="prep_title">Ready to drive?</string>
+    <string name="eyes_visible">Eyes visible</string>
+    <string name="face_not_found">Face not found</string>
+    <string name="check_height">Phone at eye level</string>
+    <string name="check_facing">The front camera faces you</string>
+    <string name="check_glasses">No sunglasses: your eyes must be visible</string>
+    <string name="calib_title">Calibration</string>
+    <string name="calib_done">done</string>
+    <string name="calib_hint_ready">Remembers what your open eyes look like</string>
+    <string name="calib_hint_needed">Recommended before the first trip</string>
+    <string name="calib_running">Look ahead, keep your eyes open (%1$d s)</string>
+    <string name="calibrate">Calibrate (5 s)</string>
+    <string name="start_monitoring">Start monitoring</string>
+
+    <!-- Monitor -->
+    <string name="monitoring_active">Monitoring active</string>
+    <string name="driving_time">On the road</string>
+    <string name="eye_fatigue">Eyes closed in the last minute</string>
+    <string name="stat_alarms">alarms</string>
+    <string name="stat_blinks">blinks per min</string>
+    <string name="stat_longest">longest closure, s</string>
+    <string name="advice_break">You have been driving for over an hour. Plan a stop within the next 20 minutes.</string>
+    <string name="test_alarm">Preview the alarm (demo)</string>
+    <string name="minimize">Minimize to window</string>
+    <string name="minimize_pro">Minimize to window (Pro)</string>
+    <string name="stop_monitoring">Stop monitoring</string>
+
+    <!-- Alarm -->
+    <string name="alarm_title">WAKE UP!</string>
+    <string name="alarm_body">Your eyes were closed for %1$.1f s. Stop and rest for 15–20 minutes.</string>
+    <string name="find_stop">Find the nearest stop</string>
+    <string name="rest_area_query">rest area</string>
+    <string name="im_awake">I\'m awake, continue</string>
+
+    <!-- Summary and trips -->
+    <string name="summary_title">Trip finished</string>
+    <string name="summary_time">On the road</string>
+    <string name="summary_alarms">Alarms</string>
+    <string name="summary_longest">Longest eyes closed</string>
+    <string name="summary_yawns">Yawns</string>
+    <string name="timeline_title">When the alarms went off</string>
+    <string name="insight_first">The first drowsiness came at minute %1$d. Plan a stop within %2$d minutes of leaving.</string>
+    <string name="insight_none">No alarms on this trip. Still take a break every 2 hours.</string>
+    <string name="pro_teaser">Trip history and time-of-day analytics are in Pro</string>
+    <string name="trips_title">My trips</string>
+    <string name="trips_chart_title">When you fall asleep most often</string>
+    <string name="trips_peak">Most alarms: %1$s</string>
+    <string name="trips_recent">Recent trips</string>
+    <string name="trips_empty">No trips yet</string>
+    <string name="trip_alarms">Alarms: %1$d</string>
+    <string name="trip_no_alarms">no alarms</string>
+    <string name="duration_hm">%1$d h %2$d min</string>
+    <string name="duration_m">%1$d min</string>
+    <string name="seconds_short">%1$.1f s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="threshold">Sensitivity: %1$d%%</string>
+    <string name="volume">Alarm volume: %1$d%%</string>
+    <string name="alarm_delay">Alarm after: %1$.1f s</string>
+    <string name="sound">Alarm sound</string>
+    <string name="sound_alarm">Alarm</string>
+    <string name="sound_ringtone">Ringtone</string>
+    <string name="sound_notification">Notification</string>
+    <string name="orientation">Orientation</string>
+    <string name="orientation_auto">Auto</string>
+    <string name="orientation_portrait">Portrait</string>
+    <string name="orientation_landscape">Landscape</string>
+    <string name="pro_pip">Window over the navigator</string>
+    <string name="pro_yawn">Yawn detection</string>
+    <string name="pro_history">Trip history and analytics</string>
+    <string name="disclaimer">The app helps you notice drowsiness but does not replace rest. It does not work with sunglasses.</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">More protection on the road</string>
+    <string name="paywall_f1_t">Window over the navigator</string>
+    <string name="paywall_f1_d">A small camera window on top of the map</string>
+    <string name="paywall_f2_t">Yawn detection</string>
+    <string name="paywall_f2_d">Notice fatigue before your eyes close</string>
+    <string name="paywall_f3_t">Trip history and analytics</string>
+    <string name="paywall_f3_d">When, and how soon after leaving, you get sleepy</string>
+    <string name="paywall_one_time">One-time purchase</string>
+    <string name="paywall_forever">Forever, no subscription, no ads</string>
+    <string name="price">$4.99</string>
+    <string name="unlock_pro">Unlock Pro</string>
+    <string name="pro_active">Pro is active</string>
+    <string name="paywall_test_note">Test build: the purchase is simulated</string>
+    <string name="paywall_free_note">Core protection always stays free</string>
+    <string name="sensitivity_hint">Higher means the alarm reacts to a lighter eye closure. If it goes off while you look down, lower it.</string>
+    <string name="language">Language</string>
+    <string name="lang_system">System</string>
+    <string name="billing_unavailable">Purchases are unavailable right now. Try again later.</string>
+</resources>
